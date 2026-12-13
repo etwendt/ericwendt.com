@@ -1,3 +1,5 @@
 # Binge Departures TV tracker lives in etwendt/tv
 /tv    https://etwendt.github.io/tv/        200
 /tv/*  https://etwendt.github.io/tv/:splat  200
+# Substack RSS, proxied same-origin so the Read section can pull the latest essays
+/substack-feed  https://ericwendt.substack.com/feed  200

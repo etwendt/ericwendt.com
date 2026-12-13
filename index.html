@@ -43,7 +43,7 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
 </style>
 <header class="top">
   <a href="#hi">EW</a>
-  <nav><a href="#path">Path</a><a href="#make">Make</a><a href="#now">Now</a><a href="#say-hi">Say hi</a></nav>
+  <nav><a href="#path">Path</a><a href="#make">Make</a><a href="#now">Now</a><a href="#read">Read</a><a href="#say-hi">Say hi</a></nav>
 </header>
 
 <style>
@@ -202,6 +202,49 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
 </section>
 
 <style>
+#read{background:var(--paper) radial-gradient(rgba(17,17,17,.13) 1.2px,transparent 1.6px) 0 0/14px 14px}
+#read .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(30px,5vw,90px);align-items:center}
+#read h2{font-size:clamp(56px,8.5vw,150px);color:var(--red);text-shadow:6px 6px 0 var(--ink)}
+#read .lede{font-size:clamp(20px,1.8vw,28px);line-height:1.3;max-width:24ch;margin:20px 0 0}
+#read .sub{display:inline-block;margin-top:28px;font:400 clamp(22px,2vw,30px)/1 Anton,sans-serif;text-transform:uppercase;color:var(--ink);text-decoration:none;background:var(--yel);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px 24px;transition:translate .15s,rotate .15s,box-shadow .15s}
+#read .sub:hover{translate:-4px -4px;rotate:-2deg;box-shadow:11px 11px 0 var(--ink)}
+#read .paper{background:#f3eee0;color:var(--ink);border:3px solid var(--ink);box-shadow:16px 16px 0 var(--blu);padding:clamp(16px,2vw,28px);rotate:2deg}
+#read .mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;border-bottom:4px double var(--ink);padding-bottom:10px;font:italic 400 clamp(15px,1.2vw,18px)/1.1 "Instrument Serif",serif}
+#read .mast b{font:400 clamp(40px,4.6vw,78px)/.9 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+#read .mast span:last-child{text-align:right}
+#read .story{display:block;color:var(--ink);text-decoration:none}
+#read .story h3{overflow-wrap:break-word;font:400 clamp(20px,1.7vw,28px)/1.02 Anton,sans-serif;text-transform:uppercase;margin:0;display:inline;background:linear-gradient(var(--yel),var(--yel)) 0 100%/0 45% no-repeat;transition:background-size .35s ease}
+#read .story:hover h3,#read .story:focus-visible h3{background-size:100% 45%}
+#read .story p{font:italic 400 clamp(18px,1.35vw,21px)/1.25 "Instrument Serif",serif;margin:8px 0 0}
+#read .lead{padding:16px 0;border-bottom:2px solid var(--ink)}
+#read .lead .ph{display:block;aspect-ratio:16/8;overflow:hidden;border:2px solid var(--ink);margin-bottom:14px;background:#ccc}
+#read .lead img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:filter .4s,scale .6s}
+#read .lead:hover img{filter:none;scale:1.04}
+#read .lead h3{font-size:clamp(38px,3.8vw,64px);line-height:.95}
+#read .go{display:inline-block;margin-top:12px;font:800 14px Inter,sans-serif;text-transform:uppercase;background:var(--ink);color:var(--yel);padding:7px 11px}
+#read .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:14px}
+#read .more .story{padding:0 14px}#read .more .story:first-child{padding-left:0}#read .more .story:last-child{padding-right:0}
+#read .more .story+.story{border-left:1px solid var(--ink)}
+#read .more time{display:block;font:800 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+#read .all{display:block;margin-top:18px;padding-top:10px;border-top:4px double var(--ink);font:800 14px Inter,sans-serif;text-transform:uppercase;color:var(--ink);text-align:center}
+@media(max-width:860px){#read .wrap{grid-template-columns:1fr}#read .paper{rotate:1deg}#read .more{grid-template-columns:1fr}#read .more .story{padding:14px 0!important;border-left:0!important}#read .more .story+.story{border-top:1px solid var(--ink)!important}#read .mast{grid-template-columns:1fr}#read .mast span{display:none}#read .lead h3{font-size:clamp(28px,8.5vw,44px)}#read .story h3{font-size:clamp(22px,6vw,28px)}}
+</style>
+<section class="band" id="read">
+  <div class="wrap">
+    <div>
+      <h2>Long thoughts, typed&nbsp;fast</h2>
+      <p class="lede">Essays on faith, culture, and whatever won't leave me alone. They land on Substack&nbsp;first.</p>
+      <a class="sub" href="https://ericwendt.substack.com/subscribe" target="_blank" rel="noopener">Get them by&nbsp;email</a>
+    </div>
+    <article class="paper" id="paper" aria-label="Latest essays">
+      <div class="mast"><span>Late edition</span><b>Eric Wendt</b><span id="dateline">Sep 10, 2026</span></div>
+      <div id="stories"><a class="story lead" href="https://ericwendt.substack.com/p/introverted-evangelism" target="_blank" rel="noopener"><span class="ph"><img src="https://substackcdn.com/image/fetch/$s_!MzD4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F03c07a5c-2f2b-4594-b022-95e0c5aa7b15_2592x1357.jpeg" alt="" loading="lazy"></span><h3>Introverted&nbsp;Evangelism</h3><p>The church has spent a lot of time teaching introverts how to evangelize like extroverts. Maybe we should broaden our definition of what evangelism looks&nbsp;like.</p><span class="go">Read it <span aria-hidden="true">&rarr;</span></span></a><div class="more"><a class="story" href="https://ericwendt.substack.com/p/i-dont-feel-like-im-allowed-to-have" target="_blank" rel="noopener"><time>Jan 25, 2026</time><h3>I Don’t Feel Like I’m Allowed to Have an Opinion&nbsp;Anymore</h3><p>ICE ICE&nbsp;BABY</p></a><a class="story" href="https://ericwendt.substack.com/p/oh-my-gosch" target="_blank" rel="noopener"><time>Oct 13, 2025</time><h3>Oh My&nbsp;Gosch!</h3><p>How a paperboy broke my&nbsp;brain.</p></a><a class="story" href="https://ericwendt.substack.com/p/reflections-on-charlie-kirks-death" target="_blank" rel="noopener"><time>Sep 13, 2025</time><h3>Reflections on Charlie Kirk’s Death and Christian’s&nbsp;Response</h3><p>The death of Charlie Kirk has left a lot of people&nbsp;reeling.</p></a></div></div>
+      <a class="all" href="https://ericwendt.substack.com/archive" target="_blank" rel="noopener">Every essay on&nbsp;Substack</a>
+    </article>
+  </div>
+</section>
+
+<style>
 #say-hi{background:var(--red);text-align:center}
 #say-hi h2{font-size:clamp(100px,22vw,360px);color:var(--yel);text-shadow:7px 7px 0 var(--ink)}
 #say-hi h2 .ch{display:inline-block}
@@ -228,6 +271,7 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
       <a href="https://www.facebook.com/etwendt" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
       <a href="https://www.youtube.com/@ericwendt" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
       <a href="https://bsky.app/profile/ericwendt.com" target="_blank" rel="noopener" aria-label="Bluesky" title="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></a>
+      <a href="https://ericwendt.substack.com" target="_blank" rel="noopener" aria-label="Substack" title="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
     </div>
   </div>
 </section>
@@ -247,6 +291,22 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
     location.href='mai'+'lto:'+u+String.fromCharCode(64)+d;
   });
 
+  // Substack: baked-in issues show first, the live feed (proxied same-origin in _redirects) swaps in the latest
+  {
+    const esc=t=>{const d=document.createElement('div');d.textContent=(t||'').trim();return d.innerHTML};
+    const nb=t=>esc(t).replace(/ (\S+)$/,'&nbsp;$1');
+    const day=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Chicago'});
+    const ok=u=>/^https:\/\//.test(u||'');
+    fetch('/substack-feed').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+      const x=new DOMParser().parseFromString(t,'text/xml');
+      const it=[...x.querySelectorAll('item')].slice(0,4).map(i=>({t:i.querySelector('title')?.textContent,d:i.querySelector('description')?.textContent,u:i.querySelector('link')?.textContent?.trim(),img:i.querySelector('enclosure')?.getAttribute('url'),at:i.querySelector('pubDate')?.textContent})).filter(p=>p.t&&ok(p.u));
+      if(!it.length)return;
+      const [L,...R]=it;
+      $('#stories').innerHTML=`<a class="story lead" href="${esc(L.u)}" target="_blank" rel="noopener">${ok(L.img)?`<span class="ph"><img src="${esc(L.img)}" alt="" loading="lazy"></span>`:''}<h3>${nb(L.t)}</h3>${L.d?`<p>${nb(L.d)}</p>`:''}<span class="go">Read it <span aria-hidden="true">&rarr;</span></span></a>`+(R.length?`<div class="more">${R.map(p=>`<a class="story" href="${esc(p.u)}" target="_blank" rel="noopener"><time>${day(p.at)}</time><h3>${nb(p.t)}</h3>${p.d?`<p>${nb(p.d)}</p>`:''}</a>`).join('')}</div>`:'');
+      $('#dateline').textContent=day(L.at);
+    }).catch(()=>{});
+  }
+
   // Photos
   $$('.shot').forEach(f=>{const im=new Image();im.alt='';im.draggable=false;im.src=f.dataset.src;$('.img',f).appendChild(im)});
 
@@ -256,7 +316,7 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
   $$('.card').forEach(c=>{c.addEventListener('click',()=>c.classList.toggle('on'));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('on')}})});
 
   // Tickers
-  const words=['Video','Audio','Design','Websites','Writing','Podcasts','On camera','Interviews','Self-taught','Early to everything'];
+  const words=['Video','Audio','Design','Websites','Writing','Podcasts','On camera','Interviews','Essays','Self-taught','Early to everything'];
   $$('.tick .row').forEach(r=>{const s=words.map(w=>`<span>${w}</span><span>✶</span>`).join('');r.innerHTML=s+s+s});
 
   // Equalizer bars
@@ -313,7 +373,7 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
     });
 
     // Headlines slam in
-    gsap.utils.toArray('#path h2,#make h2,#early h2,#now h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 82%'}}));
+    gsap.utils.toArray('#path h2,#make h2,#early h2,#now h2,#read h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 82%'}}));
     // Skill cards deal in, then flip once to show the back
     gsap.from('#make .card',{y:30,opacity:0,stagger:.06,duration:.6,ease:'power3.out',scrollTrigger:{trigger:'#cards',start:'top 85%'}});
     // Early: list wipes in, mic sways
@@ -323,6 +383,9 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
     gsap.from('#now .cols div',{x:-60,opacity:0,stagger:.12,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#now .cols',start:'top 80%'}});
     gsap.from('#now .stk',{scale:.6,opacity:0,stagger:.08,duration:.45,ease:'back.out(1.7)',scrollTrigger:{trigger:'#now .off',start:'top 90%'}});
     gsap.from('#now .shot',{y:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#now',start:'top 65%'}});
+    // Read: the front page spins in like an old movie headline
+    gsap.fromTo('#paper',{scale:.08,rotation:-722,opacity:0},{scale:1,rotation:0,opacity:1,duration:1.3,ease:'power3.out',scrollTrigger:{trigger:'#read',start:'top 65%'}});
+    gsap.from('#read .sub',{y:24,opacity:0,duration:.6,delay:.2,ease:'power3.out',scrollTrigger:{trigger:'#read',start:'top 65%'}});
     // Say hi: letters bounce, icons pop
     const hiTl=gsap.timeline({scrollTrigger:{trigger:'#say-hi',start:'top 70%'}});
     hiTl.fromTo('#sayhi .ch',{yPercent:60,opacity:0},{yPercent:0,opacity:1,stagger:.05,duration:.7,ease:'power3.out'})
