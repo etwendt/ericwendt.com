@@ -115,8 +115,10 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
 #make h2{font-size:clamp(56px,8.5vw,150px);color:var(--pnk);text-shadow:6px 6px 0 var(--ink)}
 #make .shot{justify-self:center;rotate:-6deg;width:min(560px,42vw)}
 #make .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(22px,3vw,40px);perspective:1200px}
-#make .card{position:relative;min-height:clamp(130px,11vw,170px);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.9,.3,1.3);cursor:pointer}
-#make .card:hover,#make .card.on{transform:rotateY(180deg)}
+#make .card{position:relative;min-height:clamp(130px,11vw,170px);cursor:pointer}
+#make .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+@media(hover:hover){#make .card:hover .inner{transform:rotateY(180deg)}}
+#make .card.on .inner{transform:rotateY(180deg)}
 #make .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
 #make .face b{font:400 clamp(30px,2.8vw,46px)/1 Anton,sans-serif;text-transform:uppercase}
 #make .face i{font-style:normal;font-size:14px;opacity:.7}
@@ -312,7 +314,7 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
 
   // Skill cards
   const skills=[['Video','Shoot it, cut it, ship it.'],['Audio','Podcasts, music, mixes that sound right.'],['Design','Brands, graphics, whole visual systems.'],['Websites','Built to be looked at, not scrolled past.'],['Writing','Clear words with a pulse.'],['On camera','Hosting and talking straight.'],['Interviews','Getting the real story out.'],['SEO + Systems','Automations that do the boring parts.']];
-  $('#cards').innerHTML=skills.map(([t,d])=>`<div class="card" tabindex="0"><div class="face front"><b>${t}</b><i>flip it</i></div><div class="face back">${d.replace(/ (\S+)$/,'&nbsp;$1')}</div></div>`).join('');
+  $('#cards').innerHTML=skills.map(([t,d])=>`<div class="card" tabindex="0"><div class="inner"><div class="face front"><b>${t}</b><i>flip it</i></div><div class="face back">${d.replace(/ (\S+)$/,'&nbsp;$1')}</div></div></div>`).join('');
   $$('.card').forEach(c=>{c.addEventListener('click',()=>c.classList.toggle('on'));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('on')}})});
 
   // Tickers
