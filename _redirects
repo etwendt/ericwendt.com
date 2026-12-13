@@ -1,3 +1,3 @@
 # Binge Departures TV tracker lives in etwendt/tv
-/tv    /tv/                                 301
-/tv/*  https://etwendt.github.io/tv/:splat   200
+/tv    https://etwendt.github.io/tv/        200
+/tv/*  https://etwendt.github.io/tv/:splat  200
