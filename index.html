@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Wendt</title>
+<meta name="claude:search" content="A loud, maximal, highly animated personal website for a self-taught media maker. Visitors scroll through full-bleed sections in clashing flat colors with giant condensed type; flash-photo objects tilt toward the cursor, can be dragged and flash like a camera, a career ladder scrolls sideways, skill cards flip and a mic pulses with sound bars. It resembles an interactive editorial scroll story or zine portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* VOICE: loud, funny, confident; a zine about one self-taught guy, not a resume
+   IDEA: a stack of flash-lit snapshots you can grab, one object per chapter
+   PICTURE: big polaroids that tilt to the cursor, drag, and fire a flash
+   COLOUR and TYPE: tomato, highlighter, cobalt, bubblegum, ink; Anton shouts, Instrument Serif whispers
+   LAYOUT: one idea per screen, pinned scroll scenes on desktop, stacked on phones */
+:root{color-scheme:light dark;--red:#f14830;--yel:#e6fc0a;--blu:#3368ca;--pnk:#fe96b1;--ink:#111;--paper:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;margin:0;text-wrap:balance}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.band{min-height:100svh;padding:clamp(80px,7vw,110px) max(5vw,18px) clamp(40px,5vw,72px);display:grid;align-content:center;position:relative;overflow:hidden}
+.wrap{max-width:1400px;margin:0 auto;width:100%;position:relative}
+.shot{position:relative;margin:0;background:var(--paper);padding:14px 14px 44px;box-shadow:16px 16px 0 var(--ink);width:min(560px,82vw);aspect-ratio:4/5;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;transform-style:preserve-3d;will-change:transform}
+.shot:active{cursor:grabbing}
+.shot .img{width:100%;height:100%;overflow:hidden;background:#ddd}
+.shot .img img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.shot .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.shot .tag{position:absolute;left:14px;bottom:12px;font:italic 400 20px/1 "Instrument Serif",serif;color:#555}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,18px);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.top a{pointer-events:auto;color:#fff;text-decoration:none;font-weight:800}
+.top nav{display:flex;flex-wrap:wrap;gap:22px}
+.bar{position:fixed;left:0;top:0;height:6px;width:100%;background:var(--yel);transform-origin:0 50%;transform:scaleX(0);z-index:21;mix-blend-mode:difference}
+.cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:30;display:none}
+.cur b{position:absolute;inset:0;display:grid;place-items:center;font:800 10px Inter,sans-serif;color:#000;opacity:0;text-transform:uppercase}
+@media(pointer:fine){.cur{display:block}}
+@media(max-width:600px){.top nav{display:none}}
+</style>
+<header class="top">
+  <a href="#hi">EW</a>
+  <nav><a href="#path">Path</a><a href="#make">Make</a><a href="#now">Now</a><a href="#say-hi">Say hi</a></nav>
+</header>
+
+<style>
+#hi{background:var(--red)}
+#hi .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center}
+#hi h1{font-size:clamp(84px,12.5vw,260px);color:var(--yel);text-shadow:7px 7px 0 var(--ink);line-height:.88}
+#hi h1 .w{display:inline-block;white-space:nowrap}
+#hi h1 .ch{display:inline-block;will-change:transform}
+#hi p{font-size:clamp(22px,2.2vw,36px);line-height:1.2;max-width:22ch;margin:26px 0 0}
+#hi .shot{justify-self:center;rotate:5deg}
+.hint{display:inline-block;margin-top:22px;font:800 14px Inter,sans-serif;background:var(--ink);color:var(--yel);padding:8px 12px;rotate:-2deg}
+@media(max-width:860px){#hi .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="hi">
+  <div class="wrap">
+    <div>
+      <h1 id="name"><span class="w">Eric</span><br><span class="w">Wendt</span></h1>
+      <p><span class="serif">Self-taught.</span> Early to everything. Twenty-plus years making things people actually&nbsp;look&nbsp;at.</p>
+      <span class="hint">Psst: you can drag the photos.</span>
+    </div>
+    <figure class="shot" data-src="hero-pile.webp"><div class="img"></div><div class="flash"></div><span class="tag">exhibit a: everything</span></figure>
+  </div>
+</section>
+
+<style>
+.tick{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:4px solid var(--ink);position:relative;z-index:2}
+.tick .row{display:inline-flex;gap:40px;font:400 clamp(28px,3.4vw,52px)/1 Anton,sans-serif;text-transform:uppercase;will-change:transform}
+.tick .row span:nth-child(3n+1){color:var(--yel)}.tick .row span:nth-child(3n+2){color:var(--pnk)}
+.tick.alt{background:var(--yel);color:var(--ink);rotate:-1.5deg;margin:-14px -2vw;width:104vw}
+.tick.alt .row span{color:var(--ink)!important}
+</style>
+<div class="tick"><div class="row" data-dir="-1"></div></div>
+
+<style>
+#path{background:var(--yel);padding:0;display:block;min-height:auto}
+#path .pin{height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(80px,7vw,110px) 0 40px}
+#path .head{padding:0 max(5vw,18px);max-width:1400px;width:100%;margin:0 auto;align-self:center;position:relative;z-index:2}
+#path h2{font-size:clamp(56px,8.5vw,150px)}
+#path .lede{font-size:clamp(20px,1.8vw,28px);max-width:36ch;margin:16px 0 0}
+#path .track{align-self:flex-start;display:flex;align-items:center;gap:26px;padding:clamp(30px,4vw,60px) max(5vw,18px) 0;width:max-content;will-change:transform}
+#path li{list-style:none;flex:none;font:400 clamp(30px,3.4vw,60px)/1 Anton,sans-serif;text-transform:uppercase;padding:18px 26px;border:4px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink);white-space:nowrap}
+#path li:nth-child(odd){rotate:-2deg}#path li:nth-child(even){rotate:2deg;translate:0 22px}
+#path li:last-child{background:var(--blu);color:#fff}
+#path li .n{font:italic 400 .55em/1 "Instrument Serif",serif;margin-right:10px;opacity:.6}
+#path .shot{position:absolute;right:max(4vw,12px);top:clamp(70px,9vh,120px);width:min(460px,34vw);rotate:8deg;z-index:3}
+@media(max-width:860px){
+  #path .pin{height:auto;padding:90px 0 60px}
+  #path .track{width:auto;flex-direction:column;align-items:flex-start;gap:14px}
+  #path li{white-space:normal;font-size:30px}#path li:nth-child(even){translate:0}
+  #path .shot{position:relative;right:auto;top:auto;width:min(420px,82vw);margin:40px auto 0;display:block}
+}
+</style>
+<section id="path">
+  <div class="pin">
+    <div class="head">
+      <h2>I didn't go to school for&nbsp;this.</h2>
+      <p class="lede">No degree. Just a long, weird ladder and a habit of teaching myself whatever the next rung&nbsp;needed.</p>
+    </div>
+    <ol class="track" id="track" style="margin:0">
+      <li><span class="n">01</span>LARPed as a carpet installer</li><li><span class="n">02</span>Talking coyote named Wilbur</li><li><span class="n">03</span>Retail</li><li><span class="n">04</span>Customer service</li><li><span class="n">05</span>Bookstore manager</li><li><span class="n">06</span>Sign designer</li><li><span class="n">07</span>University marketing, 10 years</li><li><span class="n">08</span>Director of digital content</li>
+    </ol>
+    <figure class="shot" data-src="obj-carpet-roll.webp"><div class="img"></div><div class="flash"></div><span class="tag">exhibit b: the first rung</span></figure>
+  </div>
+</section>
+
+<style>
+#make{background:var(--blu);color:#fff}
+#make .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,90px);align-items:center}
+#make h2{font-size:clamp(56px,8.5vw,150px);color:var(--pnk);text-shadow:6px 6px 0 var(--ink)}
+#make .shot{justify-self:center;rotate:-6deg;width:min(560px,42vw)}
+#make .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(22px,3vw,40px);perspective:1200px}
+#make .card{position:relative;min-height:clamp(130px,11vw,170px);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.9,.3,1.3);cursor:pointer}
+#make .card:hover,#make .card.on{transform:rotateY(180deg)}
+#make .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+#make .face b{font:400 clamp(30px,2.8vw,46px)/1 Anton,sans-serif;text-transform:uppercase}
+#make .face i{font-style:normal;font-size:14px;opacity:.7}
+#make .back{transform:rotateY(180deg);background:var(--yel);color:var(--ink);border-color:var(--ink);font-size:clamp(17px,1.4vw,21px);font-weight:600;justify-content:center}
+#make .card:nth-child(3n+1) .front{background:#fff;color:var(--blu)}
+@media(max-width:860px){#make .wrap{grid-template-columns:1fr}#make .shot{width:min(460px,82vw)}}
+</style>
+<section class="band" id="make">
+  <div class="wrap">
+    <figure class="shot" data-src="obj-camera.webp"><div class="img"></div><div class="flash"></div><span class="tag">exhibit c: the tools</span></figure>
+    <div>
+      <h2>Things I&nbsp;make</h2>
+      <div class="grid" id="cards"></div>
+    </div>
+  </div>
+</section>
+
+<div class="tick alt"><div class="row" data-dir="1"></div></div>
+
+<style>
+#early{background:var(--pnk)}
+#early .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,90px);align-items:center}
+#early h2{font-size:clamp(56px,8.5vw,150px)}
+#early .stage{position:relative;justify-self:center;display:grid;place-items:center}
+#early .eq{position:absolute;inset:-6% -18%;display:flex;align-items:center;justify-content:space-between;z-index:0;pointer-events:none}
+#early .eq i{display:block;width:clamp(8px,1vw,16px);background:var(--ink);border-radius:8px;height:20%;animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{to{height:60%}}
+#early .shot{rotate:5deg;z-index:1;width:min(500px,38vw)}
+#early ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:20px}
+#early li{font-size:clamp(19px,1.7vw,26px);line-height:1.3;border-top:4px solid var(--ink);padding-top:14px}
+#early li b{font:400 1.5em/1 Anton,sans-serif;display:block;margin-bottom:6px;text-transform:uppercase}
+@media(max-width:860px){#early .wrap{grid-template-columns:1fr}#early .shot{width:min(420px,72vw)}}
+</style>
+<section class="band" id="early">
+  <div class="wrap">
+    <div class="stage"><div class="eq" id="eq"></div><figure class="shot" data-src="obj-microphone.webp"><div class="img"></div><div class="flash"></div><span class="tag">exhibit d: the noise</span></figure></div>
+    <div>
+      <h2>Early to&nbsp;everything</h2>
+      <ul>
+        <li><b>2008</b>Co-made one of the earliest group comedy podcasts, before anyone knew what to call&nbsp;one.</li>
+        <li><b>The band years</b>Lead vocals, songwriting, an album&nbsp;released.</li>
+        <li><b>Streaming</b>On Twitch while it still felt like the&nbsp;wild&nbsp;west.</li>
+        <li><b>Now</b>Making cutting-edge content with new tools the week they&nbsp;ship.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#now{background:var(--ink);color:var(--paper)}
+#now .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center}
+#now h2{font-size:clamp(56px,8.5vw,150px);color:var(--red)}
+#now .cols{display:grid;gap:clamp(16px,2vw,26px);margin-top:clamp(24px,3vw,44px)}
+#now .cols div{border-left:7px solid var(--yel);padding-left:20px;font-size:clamp(18px,1.5vw,23px)}
+#now .cols b{font:400 clamp(28px,2.6vw,42px)/1.05 Anton,sans-serif;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--yel)}
+#now .off{margin-top:clamp(30px,4vw,56px);font-size:clamp(20px,1.8vw,28px);line-height:1.35}
+#now .stk{display:inline-block;font:400 clamp(22px,2vw,32px)/1 Anton,sans-serif;text-transform:uppercase;padding:8px 14px;margin:6px 6px 0 0;color:var(--ink);border:3px solid var(--paper)}
+#now .stk:nth-child(5n+1){background:var(--yel);rotate:-3deg}#now .stk:nth-child(5n+2){background:var(--pnk);rotate:2deg}#now .stk:nth-child(5n+3){background:var(--blu);color:#fff;rotate:-1deg}#now .stk:nth-child(5n+4){background:var(--red);rotate:3deg}#now .stk:nth-child(5n){background:var(--paper);rotate:-2deg}
+#now .stage{position:relative;justify-self:center}
+#now .shot{rotate:-7deg;box-shadow:16px 16px 0 var(--red);width:min(520px,38vw)}
+#now .steam{position:absolute;left:28%;top:-16%;width:44%;height:40%;z-index:2;pointer-events:none;overflow:visible}
+#now .steam path{fill:none;stroke:var(--paper);stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 3.2s ease-in-out infinite}
+#now .steam path:nth-child(2){animation-delay:1s}#now .steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(30px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-40px)}}
+@media(max-width:860px){#now .wrap{grid-template-columns:1fr}#now .shot{width:min(440px,78vw)}}
+</style>
+<section class="band" id="now">
+  <div class="wrap">
+    <div>
+      <h2>Right&nbsp;now</h2>
+      <div class="cols">
+        <div><b>Running comms</b>Leading digital content and communications for a large organization in&nbsp;Omaha.</div>
+        <div><b>Building sites</b>Designing websites for people who are tired of looking thirty years&nbsp;old.</div>
+        <div><b>Talking</b>Co-hosting a podcast about culture and faith, and making content with people I&nbsp;trust.</div>
+      </div>
+      <p class="off"><span class="serif">Off the clock:</span><br><span class="stk">Espresso</span><span class="stk">Video games</span><span class="stk">Tarantino movies</span><span class="stk">Pop culture</span><span class="stk">EVs</span></p>
+    </div>
+    <div class="stage">
+      <svg class="steam" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 95 C10 70 50 55 30 30 S40 5 35 0"/><path d="M50 95 C30 70 70 55 50 30 S60 5 55 0"/><path d="M70 95 C50 70 90 55 70 30 S80 5 75 0"/></svg>
+      <figure class="shot" data-src="obj-espresso.webp"><div class="img"></div><div class="flash"></div><span class="tag">exhibit e: fuel</span></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+#say-hi{background:var(--red);text-align:center}
+#say-hi h2{font-size:clamp(100px,22vw,360px);color:var(--yel);text-shadow:7px 7px 0 var(--ink)}
+#say-hi h2 .ch{display:inline-block}
+#say-hi .mail{margin-top:28px}
+#say-hi button{font:400 clamp(28px,3.6vw,50px)/1 Anton,sans-serif;text-transform:uppercase;min-height:44px;padding:20px 40px;border:4px solid var(--ink);background:var(--yel);color:var(--ink);box-shadow:8px 8px 0 var(--ink);cursor:pointer;transition:translate .15s,rotate .15s,box-shadow .15s}
+#say-hi button:hover{translate:-4px -4px;rotate:-2deg;box-shadow:12px 12px 0 var(--ink)}
+#say-hi button:focus-visible,a:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+#say-hi .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:44px}
+#say-hi .soc a{display:inline-grid;place-items:center;width:72px;height:72px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:translate .2s cubic-bezier(.3,1.8,.5,1),rotate .2s cubic-bezier(.3,1.8,.5,1),box-shadow .2s,background .2s}
+#say-hi .soc svg{width:32px;height:32px;fill:currentColor}
+#say-hi .soc a:hover{background:var(--yel);translate:-3px -5px;rotate:-6deg;box-shadow:8px 10px 0 var(--ink)}
+#say-hi .soc a:nth-child(even):hover{rotate:6deg}
+footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section class="band" id="say-hi">
+  <div class="wrap">
+    <h2 id="sayhi">Say&nbsp;hi</h2>
+    <div class="mail"><button id="mail" type="button">Email me</button></div>
+    <div class="soc">
+      <a href="https://instagram.com/etwendt" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+      <a href="https://tiktok.com/@etwendt" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      <a href="https://x.com/ericwendt" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+      <a href="https://www.threads.com/@etwendt" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+      <a href="https://www.facebook.com/etwendt" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+      <a href="https://www.youtube.com/@ericwendt" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="https://bsky.app/profile/ericwendt.com" target="_blank" rel="noopener" aria-label="Bluesky" title="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></a>
+    </div>
+  </div>
+</section>
+<footer><span>Eric Wendt, Iowa and Omaha</span><span>Made loud on purpose. © 2026</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine=matchMedia('(pointer: fine)').matches;
+
+  // Email: address assembled only on click, never sits in the page for scrapers
+  $('#mail').addEventListener('click',()=>{
+    const u=['er','ic'].join(''),d=['eric','wendt'].join('')+'.'+'com';
+    location.href='mai'+'lto:'+u+String.fromCharCode(64)+d;
+  });
+
+  // Photos
+  $$('.shot').forEach(f=>{const im=new Image();im.alt='';im.draggable=false;im.src=f.dataset.src;$('.img',f).appendChild(im)});
+
+  // Skill cards
+  const skills=[['Video','Shoot it, cut it, ship it.'],['Audio','Podcasts, music, mixes that sound right.'],['Design','Brands, graphics, whole visual systems.'],['Websites','Built to be looked at, not scrolled past.'],['Writing','Clear words with a pulse.'],['On camera','Hosting and talking straight.'],['Interviews','Getting the real story out.'],['SEO + Systems','Automations that do the boring parts.']];
+  $('#cards').innerHTML=skills.map(([t,d])=>`<div class="card" tabindex="0"><div class="face front"><b>${t}</b><i>flip it</i></div><div class="face back">${d.replace(/ (\S+)$/,'&nbsp;$1')}</div></div>`).join('');
+  $$('.card').forEach(c=>{c.addEventListener('click',()=>c.classList.toggle('on'));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('on')}})});
+
+  // Tickers
+  const words=['Video','Audio','Design','Websites','Writing','Podcasts','On camera','Interviews','Self-taught','Early to everything'];
+  $$('.tick .row').forEach(r=>{const s=words.map(w=>`<span>${w}</span><span>✶</span>`).join('');r.innerHTML=s+s+s});
+
+  // Equalizer bars
+  $('#eq').innerHTML=Array.from({length:14},(_,i)=>`<i style="animation-duration:${(.9+((i*37)%10)/10).toFixed(2)}s;animation-delay:-${(i%5)*.13}s"></i>`).join('');
+
+  // Split letters
+  const split=el=>{el.querySelectorAll('.w').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span class="ch">${c}</span>`).join('')})};
+  split($('#name'));
+  const sh=$('#sayhi');sh.innerHTML=[...'Say hi'].map(c=>c===' '?'&nbsp;':`<span class="ch">${c}</span>`).join('');
+
+  // Camera flash + drag + 3D tilt on every photo
+  const flash=f=>{const fl=$('.flash',f);if(window.gsap&&!still){gsap.fromTo(fl,{opacity:1},{opacity:0,duration:.6,ease:'power2.out'})}};
+  $$('.shot').forEach(f=>{
+    let sx=0,sy=0,dx=0,dy=0,down=false,moved=false;
+    f.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX-dx;sy=e.clientY-dy;f.setPointerCapture(e.pointerId)});
+    f.addEventListener('pointermove',e=>{
+      if(down){dx=e.clientX-sx;dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(window.gsap)gsap.set(f,{x:dx,y:dy,rotationZ:dx/25,scale:1.04})}
+      else if(fine&&window.gsap&&!still){const r=f.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;gsap.to(f,{rotationY:px*10,rotationX:-py*10,transformPerspective:900,duration:.4,ease:'power2.out'})}
+    });
+    const up=()=>{if(!down)return;down=false;if(!moved)flash(f);dx=0;dy=0;if(window.gsap)gsap.to(f,{x:0,y:0,rotationZ:0,scale:1,duration:1.1,ease:'elastic.out(1,.4)'})};
+    f.addEventListener('pointerup',up);f.addEventListener('pointercancel',up);
+    f.addEventListener('pointerleave',()=>{if(!down&&window.gsap)gsap.to(f,{rotationX:0,rotationY:0,duration:.6,ease:'power3.out'})});
+  });
+
+  if(window.gsap&&window.ScrollTrigger&&!still){
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero intro
+    gsap.from('#name .ch',{yPercent:60,opacity:0,duration:.8,stagger:.04,ease:'power3.out',delay:.1});
+    gsap.from('#hi p, #hi .hint',{y:30,opacity:0,duration:.8,stagger:.15,delay:.7,ease:'power3.out'});
+    gsap.from('#hi .shot',{y:80,rotation:14,opacity:0,duration:1.1,delay:.3,ease:'power3.out',onComplete:()=>flash($('#hi .shot'))});
+    gsap.to('#hi .shot',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'#hi',start:'top top',end:'bottom top',scrub:true}});
+    
+    // Tickers that skew with scroll speed
+    $$('.tick .row').forEach(r=>{
+      const dir=+r.dataset.dir;const tw=gsap.to(r,{xPercent:dir*33.333,duration:40,ease:'none',repeat:-1});if(dir>0)gsap.set(r,{xPercent:-33.333});
+    });
+
+    const mm=gsap.matchMedia();
+    mm.add('(min-width: 861px)',()=>{
+      // Career ladder: pin and slide sideways, carpet rolls with it
+      const tr=$('#track');
+      const dist=()=>tr.scrollWidth-innerWidth+innerWidth*.08;
+      const tl=gsap.timeline({scrollTrigger:{trigger:'#path .pin',start:'top top',end:()=>'+='+dist()*1.1,pin:true,scrub:.6,invalidateOnRefresh:true}});
+      tl.to(tr,{x:()=>-dist(),ease:'none'},0).to('#path .shot',{rotation:-4,y:30,ease:'none'},0);
+      gsap.utils.toArray('#path li').forEach((li,i)=>tl.fromTo(li,{y:40,opacity:0},{y:0,opacity:1,duration:.05,ease:'power2.out'},i*.055));
+
+      // Make: camera zooms in like a lens
+      gsap.fromTo('#make .shot',{scale:.88,rotation:-10},{scale:1,rotation:-4,ease:'none',scrollTrigger:{trigger:'#make',start:'top bottom',end:'center center',scrub:true}});
+    });
+    mm.add('(max-width: 860px)',()=>{
+      gsap.from('#path li',{x:-80,opacity:0,stagger:.08,duration:.6,ease:'back.out(2)',scrollTrigger:{trigger:'#track',start:'top 85%'}});
+      gsap.utils.toArray('.shot').forEach((s,i)=>gsap.fromTo(s,{rotation:i%2?-12:12},{rotation:i%2?6:-6,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}}));
+    });
+
+    // Headlines slam in
+    gsap.utils.toArray('#path h2,#make h2,#early h2,#now h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 82%'}}));
+    // Skill cards deal in, then flip once to show the back
+    gsap.from('#make .card',{y:30,opacity:0,stagger:.06,duration:.6,ease:'power3.out',scrollTrigger:{trigger:'#cards',start:'top 85%'}});
+    // Early: list wipes in, mic sways
+    gsap.from('#early li',{clipPath:'inset(0 100% 0 0)',x:-30,stagger:.15,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#early ul',start:'top 80%'}});
+    gsap.from('#early .shot',{y:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#early',start:'top 70%'}});
+    // Now: columns slide, stickers slap on, espresso drops in
+    gsap.from('#now .cols div',{x:-60,opacity:0,stagger:.12,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#now .cols',start:'top 80%'}});
+    gsap.from('#now .stk',{scale:.6,opacity:0,stagger:.08,duration:.45,ease:'back.out(1.7)',scrollTrigger:{trigger:'#now .off',start:'top 90%'}});
+    gsap.from('#now .shot',{y:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#now',start:'top 65%'}});
+    // Say hi: letters bounce, icons pop
+    const hiTl=gsap.timeline({scrollTrigger:{trigger:'#say-hi',start:'top 70%'}});
+    hiTl.fromTo('#sayhi .ch',{yPercent:60,opacity:0},{yPercent:0,opacity:1,stagger:.05,duration:.7,ease:'power3.out'})
+        .fromTo('#mail',{y:20,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out'},.3)
+        .fromTo('#say-hi .soc a',{y:20,opacity:0},{y:0,opacity:1,stagger:.05,duration:.5,ease:'power3.out'},.45);
+    addEventListener('load',()=>ScrollTrigger.refresh());
+  }
+}
+</script>
+</body>
+</html>
