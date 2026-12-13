@@ -375,7 +375,7 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
     // Headlines slam in
     gsap.utils.toArray('#path h2,#make h2,#early h2,#now h2,#read h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 82%'}}));
     // Skill cards deal in, then flip once to show the back
-    gsap.from('#make .card',{y:30,opacity:0,stagger:.06,duration:.6,ease:'power3.out',scrollTrigger:{trigger:'#cards',start:'top 85%'}});
+    gsap.from('#make .card',{y:30,opacity:0,stagger:.06,duration:.6,ease:'power3.out',clearProps:'transform,opacity,translate,rotate,scale',scrollTrigger:{trigger:'#cards',start:'top 85%'}});
     // Early: list wipes in, mic sways
     gsap.from('#early li',{clipPath:'inset(0 100% 0 0)',x:-30,stagger:.15,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#early ul',start:'top 80%'}});
     gsap.from('#early .shot',{y:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#early',start:'top 70%'}});
