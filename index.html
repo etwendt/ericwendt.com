@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eric Wendt</title>
-<meta name="claude:search" content="A loud, maximal, highly animated personal website for a self-taught media maker. Visitors scroll through full-bleed sections in clashing flat colors with giant condensed type; flash-photo objects tilt toward the cursor, can be dragged and flash like a camera, a career ladder scrolls sideways, skill cards flip and a mic pulses with sound bars. It resembles an interactive editorial scroll story or zine portfolio.">
+<meta name="claude:search" content="A loud, maximal personal website for a self-taught media maker, opening with a scroll story: a stack of a cassette recorder, tape, paint roller, microphone, camcorder, notebook and coffee cup floats apart, each object gets its own full-colour scene, then it all stacks back up. Below are a sideways career ladder, flipping skill cards, a newspaper of essays and contact links. It resembles an interactive editorial scroll story or zine portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;800&display=swap">
 <style>
@@ -33,9 +33,10 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
 <body>
 
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,18px);mix-blend-mode:difference;color:#fff;pointer-events:none}
-.top a{pointer-events:auto;color:#fff;text-decoration:none;font-weight:800}
-.top nav{display:flex;flex-wrap:wrap;gap:22px}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,18px);pointer-events:none}
+.top a{pointer-events:auto;color:var(--paper);background:var(--ink);padding:6px 10px;text-decoration:none;font-weight:800}
+.top a:hover{background:var(--yel);color:var(--ink)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px}
 .bar{position:fixed;left:0;top:0;height:6px;width:100%;background:var(--yel);transform-origin:0 50%;transform:scaleX(0);z-index:21;mix-blend-mode:difference}
 .cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:30;display:none}
 .cur b{position:absolute;inset:0;display:grid;place-items:center;font:800 10px Inter,sans-serif;color:#000;opacity:0;text-transform:uppercase}
@@ -48,24 +49,57 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
 </header>
 
 <style>
-#hi{background:var(--red)}
-#hi .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center}
-#hi h1{font-size:clamp(84px,12.5vw,260px);color:var(--yel);text-shadow:7px 7px 0 var(--ink);line-height:.88}
-#hi h1 .w{display:inline-block;white-space:nowrap}
-#hi h1 .ch{display:inline-block;will-change:transform}
-#hi p{font-size:clamp(22px,2.2vw,36px);line-height:1.2;max-width:22ch;margin:26px 0 0}
-#hi .shot{justify-self:center;rotate:5deg}
-.hint{display:inline-block;margin-top:22px;font:800 14px Inter,sans-serif;background:var(--ink);color:var(--yel);padding:8px 12px;rotate:-2deg}
-@media(max-width:860px){#hi .wrap{grid-template-columns:1fr}}
+#hi{position:relative;background:var(--red)}
+#hi .cap{position:relative;padding:clamp(70px,9vw,120px) max(5vw,18px);background:var(--c);color:var(--t)}
+#hi .cap img{display:block;width:min(420px,80vw);height:auto;margin-top:28px}
+#hi h1,#hi h2{text-wrap:balance}
+#hi h1{font-size:min(19.5vw,35svh);line-height:.86;color:var(--yel);text-shadow:.045em .045em 0 var(--ink)}
+#hi h1 span{display:block}
+#hi h2{font-size:clamp(54px,8.6vw,168px)}
+#hi p{font-size:clamp(20px,2vw,32px);line-height:1.25;max-width:26ch;margin:20px 0 0}
+#hi .hint{display:none}
+#hi canvas,#hi .bg,#hi .skip{display:none}
+/* pinned version: one scroll value drives the film, the colour wipes and the words */
+#hi.live{height:1080svh}
+#hi.live .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#hi.live .bg{display:block;position:absolute;inset:0;background:var(--c);clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+#hi.live canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#hi.live .cap{position:absolute;inset:0;padding:0 max(5vw,18px);background:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:3;pointer-events:none;visibility:hidden;will-change:transform}
+#hi.live .cap.r{left:54%}
+#hi.live .cap.l{right:48%}
+#hi.live .cap.top{z-index:1}
+#hi.live .cap img{display:none}
+#hi.live .top p{position:relative}
+#hi.live .hint{display:inline-block;margin-top:22px;font:800 15px Inter,sans-serif;background:var(--ink);color:var(--yel);padding:9px 13px;rotate:-2deg}
+#hi.live .skip{display:grid;place-items:center;position:absolute;right:max(5vw,18px);bottom:20px;z-index:5;min-height:44px;padding:0 16px;font:800 14px Inter,sans-serif;background:var(--ink);color:var(--paper);text-decoration:none}
+#hi.live .skip:hover{background:var(--yel);color:var(--ink)}
+@media(pointer:coarse){#hi.live .hint{display:none}}
+@media(max-width:860px){
+  #hi.live .cap,#hi.live .cap.l,#hi.live .cap.r{left:0;right:0;justify-content:flex-end;padding-bottom:88px}
+  #hi.live .cap.top,#hi.live .cap.up{justify-content:flex-start;padding-top:84px}
+  #hi h1{font-size:min(31vw,19svh)}
+  #hi h2{font-size:min(15vw,9.4svh)}
+  #hi p{font-size:19px;margin-top:14px;max-width:32ch}
+}
 </style>
-<section class="band" id="hi">
-  <div class="wrap">
-    <div>
-      <h1 id="name"><span class="w">Eric</span><br><span class="w">Wendt</span></h1>
+<section id="hi" aria-label="The short version">
+  <div class="stage">
+    <div class="cap top" data-k="0" style="--c:var(--red);--t:var(--ink)">
+      <h1><span>Eric</span><span>Wendt</span></h1>
       <p><span class="serif">Self-taught.</span> Early to everything. Twenty-plus years making things people actually&nbsp;look&nbsp;at.</p>
-      <span class="hint">Psst: you can drag the photos.</span>
+      <span class="hint">Psst: you can grab the stuff.</span>
+      <img src="assets/stack.webp" alt="A stack of Eric's tools: a cassette recorder and tape, a paint roller, a microphone, a camcorder, a notebook, and a coffee cup.">
     </div>
-    <figure class="shot" data-src="hero-pile.webp"><div class="img"></div><div class="flash"></div><span class="tag">exhibit a: everything</span></figure>
+    <div class="cap l up" data-k="1" style="--c:var(--red);--t:var(--ink)"><h2>Exhibit&nbsp;A: everything</h2></div>
+    <div class="cap r" data-k="2" style="--c:var(--yel);--t:var(--ink)"><h2>The first&nbsp;rung</h2><p>LARPed as a carpet installer. Then a talking coyote named&nbsp;Wilbur.</p><img src="assets/roller-solo.webp" alt="" loading="lazy"></div>
+    <div class="cap l" data-k="3" style="--c:var(--pnk);--t:var(--ink)"><h2>The band&nbsp;years</h2><p>Lead vocals, songwriting, an album&nbsp;released.</p><img src="assets/recorder-solo.webp" alt="" loading="lazy"></div>
+    <div class="cap r" data-k="4" style="--c:var(--blu);--t:#fff"><h2 style="color:var(--yel)">2008</h2><p>Co-made one of the earliest group comedy podcasts, before anyone knew what to call&nbsp;one.</p><img src="assets/mic-solo.webp" alt="" loading="lazy"></div>
+    <div class="cap l" data-k="5" style="--c:var(--yel);--t:var(--ink)"><h2>Streaming</h2><p>On Twitch while it still felt like the wild&nbsp;west.</p><img src="assets/camcorder-solo.webp" alt="" loading="lazy"></div>
+    <div class="cap r" data-k="6" style="--c:var(--red);--t:var(--ink)"><h2>Writing</h2><p>Clear words with a&nbsp;pulse.</p><img src="assets/book-solo.webp" alt="" loading="lazy"></div>
+    <div class="cap l" data-k="7" style="--c:var(--ink);--t:var(--paper)"><h2 style="color:var(--yel)">Now</h2><p>Making cutting-edge content with new tools the week they&nbsp;ship.</p><img src="assets/cup-solo.webp" alt="" loading="lazy"></div>
+    <div class="cap l up" data-k="8" style="--c:var(--red);--t:var(--ink)"><h2>Somehow it all stacks&nbsp;up.</h2></div>
+    <canvas aria-hidden="true"></canvas>
+    <a class="skip" href="#path">Skip the story</a>
   </div>
 </section>
 
@@ -122,7 +156,7 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
 #make .card.on .inner{transform:rotateY(180deg)}
 #make .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
 #make .face b{font:400 clamp(30px,2.8vw,46px)/1 Anton,sans-serif;text-transform:uppercase}
-#make .face i{font-style:normal;font-size:14px;opacity:.7}
+#make .face i{font-style:normal;font-size:14px}
 #make .back{transform:rotateY(180deg);background:var(--yel);color:var(--ink);border-color:var(--ink);font-size:clamp(17px,1.4vw,21px);font-weight:600;justify-content:center}
 #make .card:nth-child(3n+1) .front{background:#fff;color:var(--blu)}
 @media(max-width:860px){#make .wrap{grid-template-columns:1fr}#make .shot{width:min(460px,82vw)}}
@@ -138,35 +172,6 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
 </section>
 
 <div class="tick alt"><div class="row" data-dir="1"></div></div>
-
-<style>
-#early{background:var(--pnk)}
-#early .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,90px);align-items:center}
-#early h2{font-size:clamp(56px,8.5vw,150px)}
-#early .stage{position:relative;justify-self:center;display:grid;place-items:center}
-#early .eq{position:absolute;inset:-6% -18%;display:flex;align-items:center;justify-content:space-between;z-index:0;pointer-events:none}
-#early .eq i{display:block;width:clamp(8px,1vw,16px);background:var(--ink);border-radius:8px;height:20%;animation:eq 1s ease-in-out infinite alternate}
-@keyframes eq{to{height:60%}}
-#early .shot{rotate:5deg;z-index:1;width:min(500px,38vw)}
-#early ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:20px}
-#early li{font-size:clamp(19px,1.7vw,26px);line-height:1.3;border-top:4px solid var(--ink);padding-top:14px}
-#early li b{font:400 1.5em/1 Anton,sans-serif;display:block;margin-bottom:6px;text-transform:uppercase}
-@media(max-width:860px){#early .wrap{grid-template-columns:1fr}#early .shot{width:min(420px,72vw)}}
-</style>
-<section class="band" id="early">
-  <div class="wrap">
-    <div class="stage"><div class="eq" id="eq"></div><figure class="shot" data-src="obj-microphone.webp"><div class="img"></div><div class="flash"></div><span class="tag">exhibit d: the noise</span></figure></div>
-    <div>
-      <h2>Early to&nbsp;everything</h2>
-      <ul>
-        <li><b>2008</b>Co-made one of the earliest group comedy podcasts, before anyone knew what to call&nbsp;one.</li>
-        <li><b>The band years</b>Lead vocals, songwriting, an album&nbsp;released.</li>
-        <li><b>Streaming</b>On Twitch while it still felt like the&nbsp;wild&nbsp;west.</li>
-        <li><b>Now</b>Making cutting-edge content with new tools the week they&nbsp;ship.</li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <style>
 #now{background:var(--ink);color:var(--paper)}
@@ -240,8 +245,8 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
       <a class="sub" href="https://ericwendt.substack.com/subscribe" target="_blank" rel="noopener">Get them by&nbsp;email</a>
     </div>
     <article class="paper" id="paper" aria-label="Latest essays">
-      <div class="mast"><span>Late edition</span><b>Eric Wendt</b><span id="dateline">Sep 10, 2026</span></div>
-      <div id="stories"><a class="story lead" href="https://ericwendt.substack.com/p/introverted-evangelism" target="_blank" rel="noopener"><span class="ph"><img src="https://substackcdn.com/image/fetch/$s_!MzD4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F03c07a5c-2f2b-4594-b022-95e0c5aa7b15_2592x1357.jpeg" alt="" loading="lazy"></span><h3>Introverted&nbsp;Evangelism</h3><p>The church has spent a lot of time teaching introverts how to evangelize like extroverts. Maybe we should broaden our definition of what evangelism looks&nbsp;like.</p><span class="go">Read it <span aria-hidden="true">&rarr;</span></span></a><div class="more"><a class="story" href="https://ericwendt.substack.com/p/i-dont-feel-like-im-allowed-to-have" target="_blank" rel="noopener"><time>Jan 25, 2026</time><h3>I Don’t Feel Like I’m Allowed to Have an Opinion&nbsp;Anymore</h3><p>ICE ICE&nbsp;BABY</p></a><a class="story" href="https://ericwendt.substack.com/p/oh-my-gosch" target="_blank" rel="noopener"><time>Oct 13, 2025</time><h3>Oh My&nbsp;Gosch!</h3><p>How a paperboy broke my&nbsp;brain.</p></a><a class="story" href="https://ericwendt.substack.com/p/reflections-on-charlie-kirks-death" target="_blank" rel="noopener"><time>Sep 13, 2025</time><h3>Reflections on Charlie Kirk’s Death and Christian’s Response</h3><p>The death of Charlie Kirk has left a lot of people&nbsp;reeling.</p></a></div></div>
+      <div class="mast"><span>Late edition</span><b>Eric Wendt</b><span id="dateline">Dec 21, 2026</span></div>
+      <div id="stories"><a class="story lead" href="https://ericwendt.substack.com/p/christians-can-and-should-play-gta" target="_blank" rel="noopener"><span class="ph"><img src="essay.webp" alt="" loading="lazy"></span><h3>Christians Can and Should Play GTA&nbsp;6</h3><p>Christian morality, the gray areas of entertainment, and our tendency to condemn what we don’t&nbsp;enjoy.</p><span class="go">Read it <span aria-hidden="true">&rarr;</span></span></a><div class="more"><a class="story" href="https://ericwendt.substack.com/p/introverted-evangelism" target="_blank" rel="noopener"><time>Sep 10, 2026</time><h3>Introverted&nbsp;Evangelism</h3><p>The church has spent a lot of time teaching introverts how to evangelize like extroverts. Maybe we should broaden our definition of what evangelism looks&nbsp;like.</p></a><a class="story" href="https://ericwendt.substack.com/p/i-dont-feel-like-im-allowed-to-have" target="_blank" rel="noopener"><time>Jan 25, 2026</time><h3>I Don’t Feel Like I’m Allowed to Have an Opinion&nbsp;Anymore</h3><p>ICE ICE&nbsp;BABY</p></a><a class="story" href="https://ericwendt.substack.com/p/oh-my-gosch" target="_blank" rel="noopener"><time>Oct 13, 2025</time><h3>Oh My&nbsp;Gosch!</h3><p>How a paperboy broke my&nbsp;brain.</p></a></div></div>
       <a class="all" href="https://ericwendt.substack.com/archive" target="_blank" rel="noopener">Every essay on&nbsp;Substack</a>
     </article>
   </div>
@@ -322,12 +327,9 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
   const words=['Video','Audio','Design','Websites','Writing','Podcasts','On camera','Interviews','Essays','Self-taught','Early to everything'];
   $$('.tick .row').forEach(r=>{const s=words.map(w=>`<span>${w}</span><span>✶</span>`).join('');r.innerHTML=s+s+s});
 
-  // Equalizer bars
-  $('#eq').innerHTML=Array.from({length:14},(_,i)=>`<i style="animation-duration:${(.9+((i*37)%10)/10).toFixed(2)}s;animation-delay:-${(i%5)*.13}s"></i>`).join('');
 
   // Split letters
   const split=el=>{el.querySelectorAll('.w').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span class="ch">${c}</span>`).join('')})};
-  split($('#name'));
   const sh=$('#sayhi');sh.innerHTML=[...'Say hi'].map(c=>c===' '?'&nbsp;':`<span class="ch">${c}</span>`).join('');
 
   // Camera flash + drag + 3D tilt on every photo
@@ -347,15 +349,9 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
   if(window.gsap&&window.ScrollTrigger&&!still){
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero intro
-    gsap.from('#name .ch',{yPercent:60,opacity:0,duration:.8,stagger:.04,ease:'power3.out',delay:.1});
-    gsap.from('#hi p, #hi .hint',{y:30,opacity:0,duration:.8,stagger:.15,delay:.7,ease:'power3.out'});
-    gsap.from('#hi .shot',{y:80,rotation:14,opacity:0,duration:1.1,delay:.3,ease:'power3.out',onComplete:()=>flash($('#hi .shot'))});
-    gsap.to('#hi .shot',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'#hi',start:'top top',end:'bottom top',scrub:true}});
-    
-    // Tickers that skew with scroll speed
+    // Tickers slide with the scroll
     $$('.tick .row').forEach(r=>{
-      const dir=+r.dataset.dir;const tw=gsap.to(r,{xPercent:dir*33.333,duration:40,ease:'none',repeat:-1});if(dir>0)gsap.set(r,{xPercent:-33.333});
+      const dir=+r.dataset.dir;gsap.fromTo(r,{xPercent:dir>0?-33:0},{xPercent:dir>0?-8:-25,ease:'none',scrollTrigger:{trigger:r.parentNode,start:'top bottom',end:'bottom top',scrub:.4}});
     });
 
     const mm=gsap.matchMedia();
@@ -376,12 +372,9 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
     });
 
     // Headlines slam in
-    gsap.utils.toArray('#path h2,#make h2,#early h2,#now h2,#read h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 82%'}}));
+    gsap.utils.toArray('#path h2,#make h2,#now h2,#read h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 82%'}}));
     // Skill cards deal in, then flip once to show the back
     gsap.from('#make .card',{y:30,opacity:0,stagger:.06,duration:.6,ease:'power3.out',clearProps:'transform,opacity,translate,rotate,scale',scrollTrigger:{trigger:'#cards',start:'top 85%'}});
-    // Early: list wipes in, mic sways
-    gsap.from('#early li',{clipPath:'inset(0 100% 0 0)',x:-30,stagger:.15,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#early ul',start:'top 80%'}});
-    gsap.from('#early .shot',{y:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#early',start:'top 70%'}});
     // Now: columns slide, stickers slap on, espresso drops in
     gsap.from('#now .cols div',{x:-60,opacity:0,stagger:.12,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#now .cols',start:'top 80%'}});
     gsap.from('#now .stk',{scale:.6,opacity:0,stagger:.08,duration:.45,ease:'back.out(1.7)',scrollTrigger:{trigger:'#now .off',start:'top 90%'}});
@@ -396,6 +389,137 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
         .fromTo('#say-hi .soc a',{y:20,opacity:0},{y:0,opacity:1,stagger:.05,duration:.5,ease:'power3.out'},.45);
     addEventListener('load',()=>ScrollTrigger.refresh());
   }
+}
+</script>
+<script>
+/* Scroll story. Seven complete objects, one picture each from start to finish; nothing is swapped or faded.
+   k is the place in the story: 0 stacked, 1 apart, 2-7 one object each, 8 stacked again.
+   Everything on stage is a function of k, so scrolling up plays it backwards. */
+{
+  const root=document.querySelector('#hi'),stage=root.querySelector('.stage'),cv=root.querySelector('canvas'),cx=cv.getContext('2d');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // back to front. w,h = size; st = place in the stack [x, y, angle, squash]; d = apart position on desktop, m = on phones (0..1 of the screen)
+  const P=[
+    {n:'recorder',w:1560,h:809,st:[1090,2520,0,1],d:[0.8, 0.76],m:[0.65, 0.80],lab:'the band years'},
+    {n:'mic',w:1500,h:602,st:[1010,1890,-0.09,1],d:[0.7, 0.54],m:[0.68, 0.54],lab:'the noise'},
+    {n:'roller',w:1500,h:859,st:[1070,2020,-0.15,1],d:[0.53, 0.77],m:[0.3, 0.7],lab:'the first rung'},
+    {n:'camcorder',w:1230,h:673,st:[1060,1370,-0.04,1],d:[0.54, 0.42],m:[0.28, 0.5],lab:'video'},
+    {n:'book',w:1500,h:666,st:[1090,965,-0.2,0.42],d:[0.82, 0.29],m:[0.66, 0.4],lab:'essays'},
+    {n:'cup',w:560,h:427,st:[1040,685,0.02,1],d:[0.64, 0.15],m:[0.26, 0.35],lab:'fuel'},
+    {n:'tape',w:780,h:499,st:[640,2690,-0.2,1],d:[0.92, 0.53],m:[0.83, 0.685]}
+  ];
+  const CX=1075,CY=1700,SW=1700,SH=2540;           // centre and size of the whole stack
+  const by=Object.fromEntries(P.map((p,i)=>[p.n,i]));
+  // solo scenes: which object, how much of the screen it may fill, resting angle
+  const SOLO={2:['roller',-6],3:['recorder',0],4:['mic',-14],5:['camcorder',3],6:['book',-3],7:['cup',0]};
+  // scroll table: [screens, k]. Flat while people read, quick in between.
+  const T=[[0,0],[.35,0],[1.2,1],[1.75,1],[2.4,2],[2.95,2],[3.5,3],[4.05,3],[4.6,4],[5.15,4],[5.7,5],[6.25,5],[6.8,6],[7.3,6],[7.85,7],[8.4,7],[9.35,8],[9.8,8]];
+  const BG=['--red','--yel','--pnk','--blu','--yel','--red','--ink','--red'];  // k = 1..8
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t);
+  const tape0=P[by.tape];
+  const kAt=s=>{for(let i=1;i<T.length;i++)if(s<=T[i][0]){const[a,b]=T[i-1],[c,d]=T[i];return b===d?b:b+(d-b)*(s-a)/(c-a)}return 8};
+  const caps=[...root.querySelectorAll('.cap')];
+
+  const start=()=>{
+    root.classList.add('live');
+    const bgs=BG.map((c,i)=>{const e=document.createElement('div');e.className='bg';e.style.setProperty('--c',`var(${c})`);stage.prepend(e);return e});
+    bgs.slice().reverse().forEach(e=>stage.prepend(e));
+    const tape=P[by.tape],HUB=[[257,257],[625,257]],HR=91;          // the reels are their own layer so they can turn
+    {const c=document.createElement('canvas');c.width=tape.im.naturalWidth;c.height=tape.im.naturalHeight;const g=c.getContext('2d');g.drawImage(tape.im,0,0);tape.full=tape.im;
+     g.globalCompositeOperation='destination-out';for(const[X,Y]of HUB){g.beginPath();g.arc(X,Y,HR-1.5,0,7);g.fill()}tape.im=c}
+    P.forEach(p=>{const im=p.full||p.im,s=p.sil=document.createElement('canvas');s.width=im.naturalWidth/2;s.height=im.naturalHeight/2;const c=s.getContext('2d');c.drawImage(im,0,0,s.width,s.height);c.globalCompositeOperation='source-in';c.fillStyle='#111';c.fillRect(0,0,s.width,s.height);p.ox=p.oy=p.vx=p.vy=0});
+    let W=0,H=0,D=1,phone=false,s=0,last=-1,lt=0,vel=0,px=0,py=0,tx=0,ty=0,held=null,seen=true;
+    const size=()=>{W=stage.clientWidth;H=stage.clientHeight;D=Math.min(devicePixelRatio||1,2);phone=W<=860;cv.width=W*D;cv.height=H*D;last=-1};
+    const goal=()=>clamp(-root.getBoundingClientRect().top/innerHeight,0,9.8);
+
+    // where every object sits at a whole-number stop
+    const at=(k,i)=>{
+      const p=P[i],{w,h}=p,[X,Y,R,Q]=p.st;
+      if(k===0||k===8){
+        const z=phone?Math.min(H*.44/SH,W*.8/SW):Math.min(H*.84/SH,W*.46/SW),ax=phone?W*.45:W*.755,ay=phone?H*.735:H*.52;
+        return{x:ax+(X-CX)*z,y:ay+(Y-CY)*z,z,r:R,q:Q};
+      }
+      const z1=phone?Math.min(W*.42/1500,H*.2/1000):Math.min(H*.66/SH,W*.30/SW),pos=phone?p.m:p.d;
+      const here={x:pos[0]*W,y:pos[1]*H,z:z1,r:((i*47)%11-5)*.018,q:1};
+      if(k===1)return here;
+      const[n,deg]=SOLO[k],f=P[by[n]],fp=phone?f.m:f.d,left=k%2===0;
+      const bw=phone?W*.86:W*.46,bh=phone?H*.42:H*.62,g=k===3,z=Math.min(bw/(g?1700:f.w),bh/(g?1080:f.h));
+      const ax=phone?W*.5:W*(left?.27:.74),ay=phone?H*.36:H*.52;
+      if(g&&p===tape0){const t=f.st;return{x:ax+(X-t[0]+90)*z,y:ay+(Y-t[1]-40)*z,z,r:R,q:1}}      // the tape leans on its recorder
+      if(p===f)return{x:ax+(g?90*z:0),y:ay-(g?40*z:0),z,r:deg*Math.PI/180,q:1};
+      // the camera has flown in, so everything else is pushed out past the edges
+      let dx=(pos[0]-fp[0])*W,dy=(pos[1]-fp[1])*H,l=Math.hypot(dx,dy)||1;
+      const far=Math.hypot(W,H)*.62+Math.max(w,h)*z*.55;
+      return{x:ax+dx/l*Math.max(l*3.4,far),y:ay+dy/l*Math.max(l*3.4,far),z:z*.95,r:here.r*4,q:1};
+    };
+    const back=t=>{const c=1.25,u=t-1;return 1+(c+1)*u*u*u+c*u*u};
+    const ORDER=P.map(p=>['cup','book','camcorder','mic','roller','tape','recorder'].indexOf(p.n));
+    const place=(k,i)=>{
+      const a=Math.floor(Math.min(k,7.9999)),f=k-a,A=at(a,i),B=at(a+1,i);let t;
+      if(a===0)t=smooth(clamp((f-ORDER[i]*.05)/.65));            // top object lifts off first
+      else if(a===7){t=back(clamp((f-(6-ORDER[i])*.085)/.49))}  // lands bottom to top
+      else t=smooth(f);
+      const o={};for(const q in A)o[q]=lerp(A[q],B[q],t);return o;
+    };
+
+    const near=n=>clamp(1-Math.abs(kNow-n)*2.2);let kNow=0;
+    const extrasBehind=k=>{
+      let q=near(4);if(q>0){const o=place(k,by.mic),n=phone?13:19,sp=(phone?W*.94:W*.5)/n;cx.fillStyle=`rgba(17,17,17,${.9*q})`;
+        for(let i=0;i<n;i++){const h=H*(phone?.3:.56)*(.18+.82*Math.abs(Math.sin(i*1.7+s*9)*Math.cos(i*.6-s*5)))*q;cx.beginPath();cx.roundRect(o.x+(i-(n-1)/2)*sp-sp*.22,o.y-h/2,sp*.44,h,sp*.22);cx.fill()}}
+      q=near(7);if(q>0){const o=place(k,by.cup);cx.strokeStyle=`rgba(255,253,246,${.85*q})`;cx.lineWidth=phone?4:6;cx.lineCap='round';
+        for(let j=-1;j<2;j++){cx.beginPath();for(let y=0;y<=1.001;y+=.05){const X=o.x-W*.02+j*o.z*105-o.z*45+Math.sin(y*7+s*8+j)*o.z*26*(.4+y),Y=o.y-o.z*165-y*H*.2*q;y?cx.lineTo(X,Y):cx.moveTo(X,Y)}cx.stroke()}}
+    };
+    const extrasFront=k=>{
+      const q=near(5);if(q<=0)return;const o=place(k,by.camcorder),w=Math.max(40,Math.min(P[by.camcorder].w*o.z*.58,W-o.x-(phone?14:28),o.x-14)),h=P[by.camcorder].h*o.z*.64,c=Math.min(w,h)*.2;
+      cx.globalAlpha=q;cx.strokeStyle='#111';cx.lineWidth=phone?4:6;cx.lineCap='butt';
+      for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const X=o.x+a*w,Y=o.y+b*h;cx.beginPath();cx.moveTo(X-a*c,Y);cx.lineTo(X,Y);cx.lineTo(X,Y-b*c);cx.stroke()}
+      const fs=phone?15:20,fr=Math.floor(s*240),two=n=>String(n).padStart(2,'0');cx.font=`800 ${fs}px Inter,sans-serif`;cx.textBaseline='bottom';
+      cx.fillStyle='#d3200a';cx.beginPath();cx.arc(o.x-w+fs*.45,o.y-h-fs*.95,fs*.42,0,7);cx.fill();
+      cx.fillStyle='#111';cx.fillText('REC',o.x-w+fs*1.2,o.y-h-fs*.35);cx.textAlign='right';cx.fillText(`${two(Math.floor(fr/1440))}:${two(Math.floor(fr/24)%60)}:${two(fr%24)}`,o.x+w,o.y-h-fs*.35);cx.textAlign='left';cx.globalAlpha=1;
+    };
+
+    const draw=()=>{
+      const k=kNow=kAt(s);cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
+      extrasBehind(k);
+      const lift=clamp(Math.min(k,8-k));
+      const list=P.map((p,i)=>{const o=place(k,i),dep=.4+i*.13;o.x+=p.ox+px*dep*18;o.y+=p.oy+py*dep*12;o.r+=vel*.05*(i%2?1:-1)*lift+p.ox*.0006;p.o=o;return o});
+      const on=o=>o.x>-W&&o.x<W*2&&o.y>-H&&o.y<H*2;
+      const pose=(p,o,dx)=>{cx.save();cx.translate(o.x+dx,o.y+dx);cx.rotate(o.r);cx.scale(1,o.q)};
+      P.forEach((p,i)=>{const o=list[i];if(!on(o)||(k>6.5&&k<7.5))return;const w=p.w*o.z,h=p.h*o.z;pose(p,o,lerp(9,phone?14:26,lift));cx.globalAlpha=.2;cx.drawImage(p.sil,-w/2,-h/2,w,h);cx.restore()});
+      P.forEach((p,i)=>{const o=list[i];if(!on(o))return;const w=p.w*o.z,h=p.h*o.z;pose(p,o,0);
+        if(p===tape){const q=w/p.im.width;for(const[X,Y]of HUB){cx.save();cx.translate(X*q-w/2,Y*q-h/2);cx.rotate(s*5);cx.beginPath();cx.arc(0,0,HR*q,0,7);cx.clip();cx.drawImage(p.full,X-HR-2,Y-HR-2,HR*2+4,HR*2+4,-(HR+2)*q,-(HR+2)*q,(HR*2+4)*q,(HR*2+4)*q);cx.restore()}}
+        cx.drawImage(p.im,-w/2,-h/2,w,h);cx.restore()});
+      extrasFront(k);
+      // tags while it is apart
+      const q=clamp(1-Math.abs(k-1)*4);if(q>0){const fs=phone?13:15;cx.font=`800 ${fs}px Inter,sans-serif`;cx.textBaseline='middle';
+        P.forEach((p,i)=>{if(!p.lab)return;const o=list[i],w=cx.measureText(p.lab).width+18,X=clamp(o.x-w/2,8,W-w-8),Y=o.y+p.h*o.z*.5+(phone?14:20);cx.globalAlpha=q;cx.fillStyle='#111';cx.fillRect(X,Y-fs,w,fs*2);cx.fillStyle='#e6fc0a';cx.fillText(p.lab,X+9,Y+1)});cx.globalAlpha=1}
+      // colour wipes and words
+      bgs.forEach((e,i)=>{const n=i+1,t=n===1?1:smooth(clamp((k-(n-1)-.12)/.6)),e2=t*130;e.style.visibility=t>0&&!(k>n+1)?'visible':'hidden';e.style.clipPath=t>=1?'none':`polygon(0 ${100-e2}%,100% ${130-e2}%,100% 100%,0 100%)`});
+      caps.forEach(c=>{const d=k-c.dataset.k,a=clamp(1-Math.abs(d)*3.2);c.style.visibility=a>0?'visible':'hidden';c.style.opacity=clamp(a*1.6);c.style.transform=`translateY(${(-d*70).toFixed(2)}vh)`});
+    };
+
+    const loop=now=>{
+      requestAnimationFrame(loop);if(!seen){lt=now;return}
+      const dt=Math.min(50,now-lt||16);lt=now;const g=goal(),was=s;s+=(g-s)*(1-Math.exp(-dt/110));if(Math.abs(g-s)<.0004)s=g;
+      vel=lerp(vel,clamp((s-was)*1000/dt,-3,3),.12);px=lerp(px,tx,.08);py=lerp(py,ty,.08);
+      let busy=Math.abs(vel)>.002||Math.abs(px-tx)+Math.abs(py-ty)>.002;
+      P.forEach(p=>{if(p===held){busy=true;return}if(p.ox||p.oy){busy=true;p.vx=(p.vx-p.ox*.09)*.86;p.vy=(p.vy-p.oy*.09)*.86;p.ox+=p.vx;p.oy+=p.vy;if(Math.abs(p.ox)+Math.abs(p.oy)+Math.abs(p.vx)+Math.abs(p.vy)<.3)p.ox=p.oy=p.vx=p.vy=0}});
+      if(s!==last||busy){last=s;draw()}
+    };
+    const hit=(x,y)=>{for(let i=P.length-1;i>=0;i--){const p=P[i],o=p.o;if(!o)continue;const c=Math.cos(-o.r),q=Math.sin(-o.r),X=x-o.x,Y=y-o.y,w=p.w*o.z,h=p.h*o.z*o.q;if(Math.abs(X*c-Y*q)<w*.46&&Math.abs(X*q+Y*c)<h*.44)return p}return null};
+    let gx=0,gy=0;
+    stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;tx=x/W*2-1;ty=y/H*2-1;if(held){held.ox=x-gx;held.oy=y-gy}else stage.style.cursor=hit(x,y)?'grab':''});
+    stage.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,p=hit(x,y);if(!p)return;
+      if(e.pointerType==='mouse'){held=p;gx=x-p.ox;gy=y-p.oy;stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing';e.preventDefault()}else p.vy=-16});
+    for(const t of['pointerup','pointercancel'])stage.addEventListener(t,()=>{held=null;stage.style.cursor=''});
+    addEventListener('resize',()=>{size();draw()});
+    new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)last=-1}).observe(root);
+    size();s=goal();draw();requestAnimationFrame(loop);
+    document.fonts?.ready.then(()=>{last=-1});
+    if(window.ScrollTrigger)ScrollTrigger.refresh();
+    if(location.hash.length>1)document.querySelector(location.hash)?.scrollIntoView();
+  };
+  if(!calm)Promise.all(P.map(p=>new Promise((ok,no)=>{const i=p.im=new Image();i.onload=ok;i.onerror=no;i.src=`assets/${p.n}-solo.webp`}))).then(start,()=>{});
 }
 </script>
 </body>
