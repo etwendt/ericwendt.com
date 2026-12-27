@@ -301,7 +301,8 @@ footer{background:var(--ink);color:var(--paper);padding:22px max(5vw,18px);font-
 
   // Substack: baked-in issues show first, the live feed (proxied same-origin in _redirects) swaps in the latest
   {
-    const esc=t=>{const d=document.createElement('div');d.textContent=(t||'').trim();return d.innerHTML};
+    const dec=t=>new DOMParser().parseFromString(t||'','text/html').documentElement.textContent;
+    const esc=t=>{const d=document.createElement('div');d.textContent=dec(t).trim();return d.innerHTML};
     const nb=t=>{const e=esc(t),m=e.match(/(\S+) (\S+)$/);return m&&(m[1]+m[2]).length<=14?e.replace(/ (\S+)$/,'&nbsp;$1'):e};
     const day=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Chicago'});
     const ok=u=>/^https:\/\//.test(u||'');
